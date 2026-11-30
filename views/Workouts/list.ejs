@@ -1,0 +1,52 @@
+<%- include ../partials/header.ejs %>
+<%- include ../partials/main_nav.ejs %>
+<!--list of every workout in the "workouts" collection-->
+<main class="container page flex-grow-1">
+  <h1>My Workouts</h1>
+  <a href="/workouts/add" class="btn btn-primary mb-3"><i class="fa-solid fa-plus"></i> Add Workout</a>
+
+  <!--red message if the workouts didnt load-->
+  <% if (typeof error !== 'undefined') { %>
+    <div class="alert alert-danger"><%= error %></div>
+  <% } %>
+
+  <table class="table table-bordered table-hover bg-white">
+    <!--Header Row-->
+    <thead class="table-head">
+      <tr>
+        <th>Date</th>
+        <th>Exercise</th>
+        <th>Category</th>
+        <th>Minutes</th>
+        <th>Sets</th>
+        <th>Reps</th>
+        <th>Weight (lbs)</th>
+        <th>Notes</th>
+        <th class="text-center">Actions</th>
+      </tr>
+    </thead>
+    <!--One row per workout, same loop as the books table in class-->
+    <tbody>
+      <% for (let count = 0; count < WorkoutList.length; count++) { %>
+        <tr>
+          <!--toISOString().slice(0, 10) shows the date like 2026-11-27-->
+          <td><%= WorkoutList[count].date.toISOString().slice(0, 10) %></td>
+          <td><%= WorkoutList[count].exercise %></td>
+          <td><%= WorkoutList[count].category %></td>
+          <td><%= WorkoutList[count].duration %></td>
+          <td><%= WorkoutList[count].sets %></td>
+          <td><%= WorkoutList[count].reps %></td>
+          <td><%= WorkoutList[count].weight %></td>
+          <td><%= WorkoutList[count].notes %></td>
+          <td class="text-center text-nowrap">
+            <!--the workouts id goes in the link so the route knows which one-->
+            <a href="/workouts/edit/<%= WorkoutList[count]._id %>" class="btn btn-sm btn-primary">Edit</a>
+            <!--btn-danger buttons get the are you sure popup from public/Script/app.js-->
+            <a href="/workouts/delete/<%= WorkoutList[count]._id %>" class="btn btn-sm btn-danger">Delete</a>
+          </td>
+        </tr>
+      <% } %>
+    </tbody>
+  </table>
+</main>
+<%- include ../partials/footer.ejs %>

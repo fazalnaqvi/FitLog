@@ -1,0 +1,61 @@
+<%- include ../partials/header.ejs %>
+<%- include ../partials/main_nav.ejs %>
+<!-- page to add a new workout -->
+<main class="container page flex-grow-1">
+  <div class="row">
+    <div class="offset-md-3 col-md-6">
+      <h1>Add a Workout</h1>
+
+      <!--red message if it didnt save-->
+      <% if (typeof error !== 'undefined') { %>
+        <div class="alert alert-danger"><%= error %></div>
+      <% } %>
+
+      <!-- sends the form to router.post('/add'), the name="" on each box is what req.body uses -->
+      <form method="post" action="/workouts/add" autocomplete="off">
+        <div class="mb-3">
+          <label for="exercise" class="form-label">Exercise *</label>
+          <input type="text" class="form-control" name="exercise" id="exercise" placeholder="e.g. Bench Press" required autofocus>
+        </div>
+        <div class="mb-3">
+          <label for="category" class="form-label">Category *</label>
+          <select class="form-select" name="category" id="category" required>
+            <option>Strength</option>
+            <option>Cardio</option>
+            <option>Flexibility</option>
+            <option>Sports</option>
+            <option>Other</option>
+          </select>
+        </div>
+        <div class="mb-3">
+          <label for="date" class="form-label">Date *</label>
+          <input type="date" class="form-control" name="date" id="date" required>
+        </div>
+        <div class="mb-3">
+          <label for="duration" class="form-label">Duration (minutes) *</label>
+          <input type="number" class="form-control" name="duration" id="duration" min="1" required>
+        </div>
+        <!-- the rest are optional -->
+        <div class="mb-3">
+          <label for="sets" class="form-label">Sets</label>
+          <input type="number" class="form-control" name="sets" id="sets" min="0">
+        </div>
+        <div class="mb-3">
+          <label for="reps" class="form-label">Reps</label>
+          <input type="number" class="form-control" name="reps" id="reps" min="0">
+        </div>
+        <div class="mb-3">
+          <label for="weight" class="form-label">Weight (lbs)</label>
+          <input type="number" class="form-control" name="weight" id="weight" min="0">
+        </div>
+        <div class="mb-3">
+          <label for="notes" class="form-label">Notes</label>
+          <textarea class="form-control" name="notes" id="notes" rows="2"></textarea>
+        </div>
+        <button type="submit" class="btn btn-primary">Save</button>
+        <a href="/workouts" class="btn btn-secondary">Cancel</a>
+      </form>
+    </div>
+  </div>
+</main>
+<%- include ../partials/footer.ejs %>

@@ -1,0 +1,19 @@
+<!--navbar on every page, "active" highlights the page we are on, same idea as in class-->
+<nav class="navbar navbar-expand-lg navbar-dark fitlog-nav">
+  <div class="container">
+    <a class="navbar-brand" href="/"><i class="fa-solid fa-dumbbell"></i> FitLog</a>
+    <!-- menu button for phones -->
+    <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#mainNav"
+      aria-controls="mainNav" aria-expanded="false" aria-label="Toggle navigation">
+      <span class="navbar-toggler-icon"></span>
+    </button>
+    <div class="collapse navbar-collapse" id="mainNav">
+      <ul class="navbar-nav ms-auto">
+        <li class="nav-item"><a class="nav-link <%= title == 'Home' ? 'active' : '' %>" href="/home">Home</a></li>
+        <li class="nav-item"><a class="nav-link <%= title == 'Workouts' ? 'active' : '' %>" href="/workouts">Workouts</a></li>
+        <li class="nav-item"><a class="nav-link <%= title == 'Log a Workout' ? 'active' : '' %>" href="/workouts/add">Add Workout</a></li>
+        <li class="nav-item"><a class="nav-link <%= title == 'About' ? 'active' : '' %>" href="/about">About</a></li>
+      </ul>
+    </div>
+  </div>
+</nav>

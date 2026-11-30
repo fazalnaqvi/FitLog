@@ -1,0 +1,41 @@
+
+/* keeps the footer at the bottom of the page */
+body {
+  display: flex;
+  flex-direction: column;
+  min-height: 100vh;
+  background-color: #f4f6f8;
+}
+
+/* teal navbar instead of black like the class example */
+.fitlog-nav { background-color: #1f5f6b; }
+.fitlog-nav .nav-link.active { font-weight: bold; text-decoration: underline; }
+
+/* space above and below each page */
+.page { padding-top: 30px; padding-bottom: 30px; }
+
+/* white box on the home page */
+.welcome-box {
+  background-color: white;
+  border: 1px solid #dddddd;
+  border-radius: 8px;
+  padding: 50px 20px;
+  margin-top: 20px;
+}
+
+/* table header same colour as the navbar */
+.table-head th { background-color: #1f5f6b; color: white; }
+
+/* footer */
+.fitlog-footer {
+  background-color: #1f5f6b;
+  color: white;
+  padding: 15px 0;
+  text-align: center;
+}
+
+/* makes the blue bootstrap buttons teal */
+.btn-primary { background-color: #1f5f6b; border-color: #1f5f6b; }
+.btn-primary:hover { background-color: #174850; border-color: #174850; }
+.btn-outline-primary { color: #1f5f6b; border-color: #1f5f6b; }
+.btn-outline-primary:hover { background-color: #1f5f6b; border-color: #1f5f6b; }
