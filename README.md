@@ -3,7 +3,7 @@ Fazal Naqvi 100975935
 
 the github repo: https://github.com/fazalnaqvi/FitLog
 
-the live site (Render): https://fitlog-zd7e.onrender.com 
+the live site (Render): https://fitlog-pr62.onrender.com/
 
 written using VS code
 
